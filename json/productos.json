@@ -1,0 +1,27 @@
+[
+  {
+    "nombre": "Cosplay Agente Evelyn Chevalier - Zenless Zone Zero",
+    "precio": 55000,
+    "imagen": "./images/producto_1.jpg"
+  },
+  {
+    "nombre": "Cosplay Xiao - Genshin Impact",
+    "precio": 48000,
+    "imagen": "./images/producto_2.jpg"
+  },
+  {
+    "nombre": "Cosplay Felix - Re Zero",
+    "precio": 40000,
+    "imagen": "./images/producto_3.jpg"
+  },
+  {
+    "nombre": "Peluca Power - Chainsaw Man",
+    "precio": 15000,
+    "imagen": "./images/producto_4.jpg"
+  },
+  {
+    "nombre": "Botas Herta - Honkai Star Rail",
+    "precio": 30000,
+    "imagen": "./images/producto_5.jpg"
+  }
+]

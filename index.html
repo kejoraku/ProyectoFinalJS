@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto Final - Tienda de Cosplay | ROO</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <!-- SweetAlert2: reemplaza alert/confirm con modales (consigna entrega 3) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.0/dist/sweetalert2.min.css"
+    />
+  </head>
+  <body>
+    <h1>Simulador interactivo — Tienda de Cosplay | ROO</h1>
+    <p class="subtitulo">
+      Catálogo cargado de forma <strong>asíncrona</strong> desde
+      <code>json/productos.json</code>, carrito con <code>localStorage</code> y
+      notificaciones con <strong>SweetAlert2</strong>.
+    </p>
+
+    <div class="contenedor">
+      <section class="panel">
+        <h2>Catálogo</h2>
+        <p class="nota">Elegí la cantidad y presioná “Agregar al carrito”.</p>
+        <div id="catalogo" class="catalogo-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Carrito</h2>
+
+        <div class="campo">
+          <label for="inputNombre">Nombre (para simular la compra):</label>
+          <input
+            id="inputNombre"
+            name="inputNombre"
+            type="text"
+            autocomplete="name"
+            value="Cliente"
+            placeholder="Tu nombre o apodo"
+          />
+        </div>
+
+        <div id="carritoItems" class="carrito-items" aria-live="polite"></div>
+
+        <div class="totales">
+          <p>
+            Total sin descuento:
+            <span id="totalSinDescuento">$0</span>
+          </p>
+          <p>
+            Descuento:
+            <span id="descuento">-$0</span>
+          </p>
+          <p class="totalFinal">
+            Total a pagar:
+            <span id="totalConDescuento">$0</span>
+          </p>
+        </div>
+
+        <div class="acciones">
+          <button id="btnVaciar" type="button" class="btn-secundario">
+            Vaciar carrito
+          </button>
+          <button id="btnFinalizar" type="button" class="btn-primario">
+            Finalizar compra
+          </button>
+        </div>
+
+        <div id="mensaje" class="mensaje" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.0/dist/sweetalert2.all.min.js"></script>
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>

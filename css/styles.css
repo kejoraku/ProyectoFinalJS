@@ -1,0 +1,384 @@
+/* Paleta alineada a la tienda (Desarrollo Web) */
+:root {
+  --bg: #fff200;
+  --surface: #ffffff;
+  --surface-2: #f4f4f4;
+  --border: rgba(0, 0, 0, 0.14);
+  --border-soft: rgba(0, 0, 0, 0.12);
+  --text: #0b0b0b;
+  --text-muted: rgba(11, 11, 11, 0.72);
+  --accent: #0b0b0b;
+  --accent-hover: #1b1b1b;
+  --shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1 {
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.subtitulo {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 20px;
+  color: var(--text-muted);
+}
+
+.contenedor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.nota {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+}
+
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .catalogo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.producto {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Caja fija para la foto: miniatura uniforme dentro de la tarjeta */
+.producto-media {
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.producto-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  padding: 8px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.producto-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.producto-info .row {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.carrito-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.carrito-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.producto h3 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.producto .precio {
+  color: var(--text);
+  margin: 0;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.producto .row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* Cantidad: recuadro chico; el botón usa el resto del ancho */
+.producto .cantidad-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 2px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.producto .row .btn-mini {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 6px;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: normal;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+.campo {
+  margin: 10px 0 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
+}
+
+.carrito-items {
+  display: grid;
+  gap: 10px;
+}
+
+.carrito-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--surface-2);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.carrito-item .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.carrito-item .nombre {
+  font-weight: bold;
+}
+
+.carrito-item .subtotal {
+  color: var(--text);
+  font-weight: bold;
+}
+
+.carrito-item .controls {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.cantidad-badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: #ffffff;
+}
+
+.totales {
+  margin-top: 14px;
+  border-top: 1px dashed var(--border-soft);
+  padding-top: 12px;
+}
+
+.totales p {
+  margin: 6px 0;
+  color: var(--text-muted);
+}
+
+.totalFinal {
+  font-size: 18px;
+  color: var(--text);
+}
+
+.acciones {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-primario,
+.btn-secundario {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-primario {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.9);
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-primario:hover {
+  background: var(--accent-hover);
+}
+
+.mensaje {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  min-height: 48px;
+}
+
+.btn-mini {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  font-weight: bold;
+}
+
+.btn-mini:hover {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+.mensaje .texto {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .contenedor {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tarjetas de catálogo: una columna y miniatura arriba en pantallas angostas */
+@media (max-width: 520px) {
+  .catalogo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .producto {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .producto-media {
+    width: 120px;
+    height: 120px;
+  }
+
+  .producto-info {
+    width: 100%;
+    align-items: center;
+  }
+
+  .producto h3 {
+    -webkit-line-clamp: 4;
+    text-align: center;
+  }
+
+  .producto .row {
+    width: 100%;
+    max-width: 280px;
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .producto .row .btn-mini {
+    width: 100%;
+  }
+}
